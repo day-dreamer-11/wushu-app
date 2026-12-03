@@ -2,7 +2,7 @@ services:
   - type: web
     name: wuying-ai-proxy
     runtime: node
-    rootDir: app
+    rootDir: .
     buildCommand: npm install
     startCommand: node server.js
     healthCheckPath: /api/health
