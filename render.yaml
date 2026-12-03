@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: wuying-ai-proxy
+    runtime: node
+    rootDir: app
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: DEEPSEEK_MODEL
+        value: deepseek-flash
