@@ -2,6 +2,7 @@ services:
   - type: web
     name: wuying-ai-proxy
     runtime: node
+    plan: free
     rootDir: .
     buildCommand: npm install
     startCommand: node server.js
