@@ -7,3 +7,6 @@ dist/
 requirements/
 *.apk
 *.zip
+
+# Keep downloaded high-resolution source originals local; commit optimized derivatives only.
+app/assets/images/source/
