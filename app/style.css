@@ -28,3 +28,20 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .score-ring.empty{--score-color:#9aa69d;color:#c5cec5;background:radial-gradient(circle,var(--ink) 57%,transparent 59%),conic-gradient(#65776d 0 100%)}
 .practice-shell{display:flex;flex-direction:column}.practice-shell .practice-head{order:1}.practice-shell>.video-area{order:2}.practice-shell>.practice-metrics{order:3}.practice-shell>.practice-feedback{order:4}.practice-shell>.practice-actions{order:5}.practice-shell>.practice-tools{order:6}.practice-shell>.pose-panel{order:7}.practice-shell>.panel.section:not(.pose-panel){order:8}.practice-shell>#poseReview,.practice-shell>.reference-tools{order:9}
 @media(max-width:620px){.practice-shell .video-area{min-height:36vh;max-height:43vh}.practice-shell{padding-top:10px}.practice-feedback{padding:9px 11px}.practice-actions{margin-top:8px}}
+
+/* User-supplied course photography: one local cover per course, with the subject kept in frame. */
+.hero{background-image:linear-gradient(110deg,rgba(16,44,36,.98) 8%,rgba(20,61,51,.76) 55%,rgba(20,61,51,.28)),url('assets/images/course-taiji.webp')}
+.course-feature{background-image:linear-gradient(0deg,rgba(16,44,36,.92),rgba(16,44,36,.1)),url('assets/images/course-taiji.webp')}
+.cover-0{background-image:url('assets/images/course-taiji.webp');background-position:center 42%}
+.cover-1{background-image:url('assets/images/course-changquan.webp');background-position:center center}
+.cover-2{background-image:url('assets/images/course-bagua.webp');background-position:center center}
+.cover-3{background-image:url('assets/images/course-jian.webp');background-position:58% center}
+.cover-4{background-image:url('assets/images/course-dao.webp');background-position:center center}
+.cover-5{background-image:url('assets/images/course-qiang.webp');background-position:35% center}
+.cover-6{background-image:url('assets/images/course-sanda.webp');background-position:center center}
+.cover-7{background-image:url('assets/images/course-wingchun.webp');background-position:60% center}
+.cover-8{background-image:url('assets/images/course-baji.webp');background-position:55% center}
+.cover-9{background-image:url('assets/images/course-xingyi.webp');background-position:center center}
+.cover-10{background-image:url('assets/images/course-shaolin.webp');background-position:center center}
+.cover-11{background-image:url('assets/images/course-gun.webp');background-position:55% center}
+.cover-12{background-image:url('assets/images/course-wudang.webp');background-position:56% center}

@@ -14,6 +14,26 @@
 | sword-form.webp | [Martin Pendzialek sword form](https://commons.wikimedia.org/wiki/File:Martin-Pendzialek-lehrer-fuer-qigong-taijiquan-zeigt-schwertform-aus-chen-stil-taijiquan.jpg) | CC BY 3.0；Fotoinfo Ulla Schmitz | 传统剑术课程卡片 |
 | taijijian.webp | [Traditional Chinese Tai Chi Sword](https://commons.wikimedia.org/wiki/File:Traditional_Chinese_Tai_Chi_Sword_%28Taijijian%29_with_solid_jichi_wood_scabbard_and_red_tassel_2026.jpg) | CC BY-SA 4.0；Jackxu0613 | 太极剑备用素材 |
 
+## 用户提供的课程人物素材
+
+以下 13 张图片由项目用户直接提供并授权用于本项目课程封面。原始 PNG 保存在被忽略的 `assets/images/source/`，页面引用对应的本地 WebP；图片许可/肖像权未由项目方独立核验，发布前请由素材提供方确认。
+
+| 本地文件 | 课程 | 用途 |
+| --- | --- | --- |
+| course-taiji.webp | 太极拳 | 课程封面、首页 Hero |
+| course-changquan.webp | 长拳 | 课程封面 |
+| course-bagua.webp | 八卦掌 | 课程封面 |
+| course-jian.webp | 剑术 | 课程封面 |
+| course-dao.webp | 刀法 | 课程封面 |
+| course-qiang.webp | 枪法 | 课程封面 |
+| course-sanda.webp | 散打 | 课程封面 |
+| course-wingchun.webp | 咏春拳 | 课程封面 |
+| course-baji.webp | 八极拳 | 课程封面 |
+| course-xingyi.webp | 形意拳 | 课程封面 |
+| course-shaolin.webp | 少林拳 | 课程封面 |
+| course-gun.webp | 棍术 | 课程封面 |
+| course-wudang.webp | 武当拳 | 课程封面 |
+
 ## 处理方式
 
 - 原始素材只用于本地处理和留档，不被页面直接引用。
