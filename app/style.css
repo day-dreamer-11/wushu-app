@@ -48,3 +48,39 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .course-detail-cover{height:168px;margin:16px 0 18px;border-radius:18px;position:relative;overflow:hidden;background-size:cover;background-repeat:no-repeat;display:flex;align-items:flex-end;padding:14px;box-shadow:var(--shadow)}
 .course-detail-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,44,36,.78),rgba(16,44,36,.05) 72%);pointer-events:none}
 .course-detail-cover span{position:relative;z-index:1;color:#fffdf8;font-size:18px;font-weight:700;text-shadow:0 1px 5px rgba(0,0,0,.35)}
+
+/* Typography system: Noto Serif SC is reserved for cultural display; Noto Sans SC handles all interaction. */
+:root{--font-sans:"Noto Sans SC","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;--font-serif:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif;--fs-brand:28px;--fs-page:26px;--fs-hero:24px;--fs-detail:24px;--fs-video:22px;--fs-module:18px;--fs-list:16px;--fs-body:14px;--fs-meta:12px;--fs-nav:11px;--fw-regular:400;--fw-medium:500;--fw-semibold:600}
+body{font-family:var(--font-sans);font-size:var(--fs-body);line-height:1.6;letter-spacing:.1px;font-variant-numeric:tabular-nums;color:#20332c}
+button,input,select,textarea{font-family:var(--font-sans)}
+.page{padding:14px 16px 20px}
+.page-head{margin:0 0 10px}
+.page h1{font-family:var(--font-serif);font-size:var(--fs-page);font-weight:var(--fw-semibold);line-height:1.35;letter-spacing:0}
+.page h2{font-family:var(--font-sans);font-size:var(--fs-module);font-weight:var(--fw-semibold);line-height:1.35}
+.home-intro h1{font-family:var(--font-serif);font-size:var(--fs-brand);font-weight:var(--fw-semibold);line-height:1.35}
+.hero h2,.course-feature h2{font-family:var(--font-serif);font-size:var(--fs-hero);font-weight:var(--fw-semibold);line-height:1.35}
+.course-page-title{font-family:var(--font-sans)!important;font-size:var(--fs-detail)!important;font-weight:var(--fw-semibold)!important;line-height:1.35!important}
+.course-page-subtitle{font-size:var(--fs-body);line-height:1.6}
+.course-detail-cover{margin:12px 0 14px}
+.section{margin-top:12px}
+.section-title{margin:14px 0 8px}
+.cards{gap:8px}
+.card-body{padding:9px}
+.card-body h3{font-size:var(--fs-list);font-weight:var(--fw-medium);line-height:1.4;margin:4px 0 1px}
+.card-body p,.muted,.card-meta{font-size:var(--fs-meta);line-height:1.5}
+.cover span{font-weight:var(--fw-semibold)}
+.panel{padding:13px}
+.lesson{padding:10px 0}
+.lesson b{font-size:var(--fs-list);font-weight:var(--fw-medium);line-height:1.45}
+.lesson .muted{font-weight:var(--fw-regular)}
+.course-video{margin-top:4px}
+.page-head .eyebrow,.eyebrow{font-family:var(--font-sans);font-size:var(--fs-meta);font-weight:var(--fw-medium);letter-spacing:.5px;text-transform:none;line-height:1.5}
+.video-page h1,.page-head h1{letter-spacing:0}
+.video-page .page-head h1{font-family:var(--font-sans);font-size:var(--fs-video);font-weight:var(--fw-semibold)}
+.notice{line-height:1.5}
+.text-link,.tag,.filters button,.favorite-btn,button{font-weight:var(--fw-medium)}
+.score-ring{font-size:32px;font-weight:var(--fw-semibold)}
+.bottom-nav a{font-size:var(--fs-nav);font-weight:var(--fw-medium)}
+html,body{scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,#app-main::-webkit-scrollbar{width:0;height:0}
+@media(max-width:620px){.topbar{height:60px;padding:8px 16px}.page{padding-top:12px;padding-bottom:16px}.home-intro{margin:4px 0 10px}.hero{min-height:190px;padding:18px}.stats{margin:9px 0;gap:7px}.stat{min-height:74px;padding:9px 8px}.section-title{margin:12px 0 7px}.course-detail-cover{height:148px}.bottom-nav{height:64px}}
