@@ -29,6 +29,38 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .practice-shell{display:flex;flex-direction:column}.practice-shell .practice-head{order:1}.practice-shell>.video-area{order:2}.practice-shell>.practice-metrics{order:3}.practice-shell>.practice-feedback{order:4}.practice-shell>.practice-actions{order:5}.practice-shell>.practice-tools{order:6}.practice-shell>.pose-panel{order:7}.practice-shell>.panel.section:not(.pose-panel){order:8}.practice-shell>#poseReview,.practice-shell>.reference-tools{order:9}
 @media(max-width:620px){.practice-shell .video-area{min-height:36vh;max-height:43vh}.practice-shell{padding-top:10px}.practice-feedback{padding:9px 11px}.practice-actions{margin-top:8px}}
 
+/* AI 跟练局部美化：仅收紧当前训练页，不改变识别与训练逻辑。 */
+body.immersive #app-main{padding-bottom:0}
+.practice-shell{margin:0;min-height:100dvh;padding:calc(10px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));font-family:var(--font-sans);overflow-x:hidden}
+.practice-head{min-height:42px;margin-bottom:8px;padding:0 0 4px}
+.practice-head .back,.practice-head .icon-btn{min-width:40px;min-height:40px;padding:7px;font-weight:var(--fw-medium)}
+.practice-head b{font-size:16px;font-weight:var(--fw-semibold);line-height:1.35}
+.practice-sub{font-size:11px;line-height:1.45}
+.practice-shell .eyebrow{font-size:10px;letter-spacing:1px;font-weight:var(--fw-medium)}
+.practice-shell .video-area{min-height:54vh;max-height:58vh;border-radius:16px;border-color:#315b4d;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.video-overlay{inset:9px}
+.status-pill,.timer-pill{padding:5px 8px;border-radius:8px;font-size:10px}
+.practice-metrics{gap:6px;margin:8px 0}
+.metric{min-height:58px;padding:7px 5px;border-radius:10px}
+.metric strong{font-size:18px;font-weight:var(--fw-semibold);line-height:1.15}
+.metric small{font-size:10px;line-height:1.35}
+.practice-feedback{padding:9px 11px;border-radius:11px}
+.practice-feedback b{font-size:13px;font-weight:var(--fw-semibold)}
+.practice-feedback p{margin:3px 0 0;font-size:11px;line-height:1.45}
+.practice-actions{gap:7px;margin-top:9px}
+.practice-actions button{min-height:42px;border-radius:10px;padding:6px 4px;font-size:11px;font-weight:var(--fw-medium)}
+.practice-actions .primary{height:54px;width:54px;font-size:10px;font-weight:var(--fw-semibold)}
+.practice-tools{gap:6px;margin-top:8px}
+.practice-tools label,.practice-tools button{min-height:38px;border-radius:9px;padding:7px 10px;font-size:11px}
+.practice-shell .panel{padding:10px 11px;border-radius:12px}
+.pose-panel{margin-top:8px}
+.practice-shell .panel h3{margin:0 0 6px;font-size:15px;font-weight:var(--fw-semibold)}
+.practice-shell .panel label{margin:7px 0;font-size:12px}
+.practice-shell .panel select{padding:8px;font-size:12px}
+.practice-shell .panel p{margin:5px 0;font-size:11px;line-height:1.5}
+.practice-shell .notice{padding:8px 9px;font-size:11px;line-height:1.45}
+@media(max-width:359px){.practice-shell{padding-left:16px;padding-right:16px}.practice-shell .video-area{min-height:52vh}.practice-actions{gap:5px}}
+
 /* User-supplied course photography: one local cover per course, with the subject kept in frame. */
 .hero{background-image:linear-gradient(110deg,rgba(16,44,36,.98) 8%,rgba(20,61,51,.76) 55%,rgba(20,61,51,.28)),url('assets/images/course-taiji.webp')}
 .course-feature{background-image:linear-gradient(0deg,rgba(16,44,36,.92),rgba(16,44,36,.1)),url('assets/images/course-taiji.webp')}
