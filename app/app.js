@@ -50,3 +50,8 @@ window.addEventListener('hashchange',function(){setTimeout(wireVideoControls,0)}
 /* 视频学习标题层级：辅助信息单独显示，主标题只保留动作名称。 */
 function refineVideoHeading(){var m=(location.hash||'').match(/^#video-(\d+)-(\d+)$/);if(!m)return;var h=document.querySelector('#view .page-head h1'),k=document.querySelector('#view .page-head .eyebrow');if(!h||!k)return;var i=Number(m[1]),j=Number(m[2]),name=(h.textContent||'').replace(/^第\d+节\s*/,'');h.textContent=name;k.textContent=(courses[i]?.[0]||'课程')+' · 第'+String(j+1).padStart(2,'0')+'节'}
 window.addEventListener('hashchange',function(){setTimeout(refineVideoHeading,0)});setTimeout(refineVideoHeading,0);
+
+/* 防止扩展章节名称缺失时把 undefined 暴露给用户。 */
+function cleanUndefinedLabels(){var root=document.querySelector('#view');if(!root)return;var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);var n;while(n=walker.nextNode()){if(/undefined/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/undefined/g,'综合练习')}}
+if(window.MutationObserver){var labelObserver=new MutationObserver(cleanUndefinedLabels);var labelRoot=document.querySelector('#view');if(labelRoot)labelObserver.observe(labelRoot,{childList:true,subtree:true})}
+setTimeout(cleanUndefinedLabels,0);

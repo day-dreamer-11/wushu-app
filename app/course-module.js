@@ -61,3 +61,21 @@ const data={
 })();
 // The redesigned mobile flow uses a dedicated video lesson route instead of a nested modal.
 window.studySection=function(i,j){window.wuyingSetLastPractice?.(i,j);location.hash='video-'+i+'-'+j};
+
+// Normalize generated chapter labels and use a Chinese Bilibili Shaolin series.
+(()=>{
+  for(let i=0;i<courses.length;i++){
+    const sections=window.courseKnowledge?.(i)||[];
+    sections.forEach((s,j)=>{
+      if(typeof s[0]==='string'&&s[0].includes('undefined'))s[0]=`第${String(j+1).padStart(2,'0')}节 综合练习`;
+    });
+  }
+  const shaolin=window.courseKnowledge?.(10)||[];
+  const names=['少林基本功 A01','少林基本功 A02','少林基本功 A03','少林基本功 B01','少林基本功 B02','少林基本功 B03','少林基本功 B04'];
+  const durations=['15:15','15:15','07:10','15:13','15:13','15:15','04:13'];
+  shaolin.forEach((s,j)=>{
+    if(j<names.length){s[0]=`第${String(j+1).padStart(2,'0')}节 ${names[j]}`;s[1]=durations[j];s[2]='BV1Sf4y1p7SD';s[5]=j+1}
+    else{s[0]=`第${String(j+1).padStart(2,'0')}节 综合练习`;s[2]='';s[5]=0}
+  });
+  if(location.hash.match(/^#course-\d+$/))window.dispatchEvent(new Event('hashchange'));
+})();
