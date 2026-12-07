@@ -83,4 +83,9 @@ button,input,select,textarea{font-family:var(--font-sans)}
 .bottom-nav a{font-size:var(--fs-nav);font-weight:var(--fw-medium)}
 html,body{scrollbar-width:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar,#app-main::-webkit-scrollbar{width:0;height:0}
+.lesson-video-controls{margin:8px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);display:grid;gap:7px}
+.lesson-video-controls label{display:flex;justify-content:space-between;align-items:center;margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.lesson-video-controls output{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.lesson-progress{width:100%;height:6px;accent-color:var(--gold);cursor:pointer}
+.lesson-source-link{justify-self:start;color:var(--green);font-size:12px;font-weight:500;min-height:32px;display:inline-flex;align-items:center}
 @media(max-width:620px){.topbar{height:60px;padding:8px 16px}.page{padding-top:12px;padding-bottom:16px}.home-intro{margin:4px 0 10px}.hero{min-height:190px;padding:18px}.stats{margin:9px 0;gap:7px}.stat{min-height:74px;padding:9px 8px}.section-title{margin:12px 0 7px}.course-detail-cover{height:148px}.bottom-nav{height:64px}}
