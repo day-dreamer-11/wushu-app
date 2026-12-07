@@ -1,0 +1,9 @@
+app/.env
+app/.env.*
+!app/.env.example
+android/build/
+android/signing/
+dist/
+requirements/
+*.apk
+*.zip

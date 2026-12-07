@@ -1,0 +1,5 @@
+{
+  "endpoint": "",
+  "model": "deepseek-flash",
+  "note": "API Key 仅配置在 app/server.js 的服务端环境变量 DEEPSEEK_API_KEY，客户端不保存密钥。"
+}
