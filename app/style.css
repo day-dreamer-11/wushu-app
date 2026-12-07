@@ -178,7 +178,6 @@ body.immersive .practice-head .back{font-size:13px;color:var(--green)}
 body.immersive .practice-sub{font-size:var(--fs-meta);color:var(--muted)}
 body.immersive .practice-actions.four-actions{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:8px}
 body.immersive .practice-actions.four-actions button,body.immersive .practice-actions.four-actions .primary{width:100%;height:58px;min-height:58px;margin:0;padding:8px 5px;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--font-sans);font-size:11px;font-weight:var(--fw-medium);line-height:1.35;white-space:normal;background:var(--sage);color:var(--green);border:1px solid #d5e0d2;box-shadow:none}
-body.immersive .practice-actions.four-actions #recordSession{background:var(--ink);color:#fffdf8;border-color:var(--ink);font-weight:var(--fw-semibold)}
 body.immersive .practice-actions.four-actions button svg{display:none}
 body.immersive .action-requirements{margin-top:12px;padding:14px 15px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md)}
 body.immersive .action-requirements h3{margin:0 0 8px;font-size:var(--fs-module);font-weight:var(--fw-semibold);color:var(--ink)}

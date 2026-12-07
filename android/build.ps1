@@ -6,6 +6,19 @@ $jar=Join-Path $sdk 'platforms\android-36.1\android.jar'
 New-Item -ItemType Directory -Force build/classes,build/dex,build/assets/www,signing,../dist | Out-Null
 if(Test-Path -LiteralPath build/assets/www){Get-ChildItem -LiteralPath build/assets/www -Force | Remove-Item -Recurse -Force}
 Copy-Item ../app/* build/assets/www -Recurse -Force
+# Keep the source artwork in the project, but omit the unused 47k-pixel archive image from the APK.
+$unusedArtwork=Join-Path build/assets/www 'assets/images/source/mountain-ink.png'
+if(Test-Path -LiteralPath $unusedArtwork){Remove-Item -LiteralPath $unusedArtwork -Force}
+# Action diagrams are rendered at phone width; optimize only the staged APK copies.
+& python -c "from PIL import Image; from pathlib import Path; [(lambda im,p:(im.thumbnail((1100,1100)),im.quantize(colors=96,method=Image.Quantize.FASTOCTREE).save(p,optimize=True)))(Image.open(p).convert('RGB'),p) for p in Path(r'build/assets/www/assets/diagrams').rglob('*.png')]"
+if($LASTEXITCODE){throw 'Diagram optimization failed'}
+# Explicit internal-test build configuration; never put this generated file in Git.
+$testConfig=@{}
+Get-Content ../app/.env | ForEach-Object {if($_ -match '^\s*(DEEPSEEK_API_KEY|DEEPSEEK_MODEL)\s*=\s*(.*?)\s*$'){$testConfig[$matches[1]]=$matches[2].Trim('"',"'")}}
+if(!$testConfig['DEEPSEEK_API_KEY']){throw 'Missing internal test API key'}
+@{apiKey=$testConfig['DEEPSEEK_API_KEY'];model=$testConfig['DEEPSEEK_MODEL']} | ConvertTo-Json | Set-Content build/assets/www/internal-ai.json -Encoding UTF8
+$testHtml=Get-Content build/assets/www/index.html -Raw
+$testHtml.Replace('<script src="app.js','<script src="android-ai.js"></script><script src="app.js') | Set-Content build/assets/www/index.html -Encoding UTF8
 & javac -encoding UTF-8 -source 8 -target 8 -classpath $jar -d build/classes src/cn/wuying/learning/MainActivity.java
 if($LASTEXITCODE){throw 'Java compilation failed'}
 $classes=@(Get-ChildItem build/classes -Recurse -Filter '*.class' | ForEach-Object FullName)

@@ -15,10 +15,11 @@ const data={
     5:{intro:'枪法需要足够空间和专业指导，初学者先练空手路线。',sections:[['01 拦拿路线','12:00','4SEusShELWc','双手间距稳定，枪身路线清晰，步法与手法同步。'],['02 扎枪回收','14:00','4SEusSHLWc','扎出后迅速回收，肩胯保持正向，避免身体前扑。']]},
     6:{intro:'散打入门从基本站架、直拳和防守开始，必须先热身并在安全空间练习。',sections:[['01 基本站架与移动','08:42','4SEusShELWc','下巴收紧，双手护脸，前后移动时保持重心稳定。'],['02 直拳基础','11:16','4SEusShELWc','出拳时肩胯协调，拳面朝前，另一只手保持护脸。'],['03 防守与回位','09:50','4SEusShELWc','防守后快速回到站架，膝盖微屈，避免身体后仰。']]}
   };
-  const taiji=['站姿与呼吸','松肩沉肘','起势准备','双手上提','下沉回落','开合练习','左右移重心','虚实转换','太极步一','太极步二','转腰带手','云手路线','揽雀尾掤','揽雀尾捋','揽雀尾挤','揽雀尾按','单鞭手型','退步回身','收势呼吸','连贯练习一','连贯练习二','常见错误','慢速复习','完整跟练'];
+  const taiji=['起势','左右野马分鬃','白鹤亮翅','左右搂膝拗步','手挥琵琶','左右倒卷肱','左揽雀尾','右揽雀尾','单鞭','云手','单鞭','高探马','右蹬脚','双峰贯耳','转身左蹬脚','左下势独立','右下势独立','左右穿梭','海底针','闪通臂','转身搬拦捶','如封似闭','十字手','收势'];
   const taijiCue=['双脚与肩同宽，脊柱竖直。','肩胯放松，肘部自然下沉。','保持呼吸均匀，目视前方。','双手上提到胸前，手腕放松。','重心下沉，膝盖与脚尖同向。','开合由腰胯带动，不耸肩。','移动时脚掌贴地，身体不晃。','实腿承重，虚腿保持可移动。'];
   const taijiDur=['03:54','04:41','03:58','03:41','03:30','09:34','10:13','08:17','09:58','07:36','09:51','11:31','07:30','10:38','07:26','08:03','07:18','08:44','07:58','08:54','09:02','06:45','09:55','09:23'];
-  data[0].sections=taiji.map((n,i)=>[`第${String(i+1).padStart(2,'0')}节 ${n}`,taijiDur[i],'BV1Hv4y1A7hU',taijiCue[i%taijiCue.length],0,i+6]);
+  const taijiPages=[7,7,8,9,10,11,12,12,13,14,15,15,16,17,17,18,18,19,20,20,21,22,23,23];
+  data[0].sections=taiji.map((n,i)=>[`第${String(i+1).padStart(2,'0')}节 ${n}`,taijiDur[i],'BV1Hv4y1A7hU',taijiCue[i%taijiCue.length],0,taijiPages[i]]);
   const sanda=['基本站架','护脸姿势','前后移动','左右移动','前手直拳','后手直拳','直拳回位','摆拳路线','勾拳路线','组合一二','前正蹬腿','后正蹬腿','腿法回收','闪躲练习','格挡练习','距离控制','拳腿组合','安全停手','慢速复习','完整跟练'];
   const sandaCue=['下巴收紧，双手护脸，膝盖微屈。','拳头贴近面部，肘部不要外翻。','前后移动保持站架，重心不要跳。','横向移动时脚步先动，肩胯保持稳定。','前手直线出拳，另一手保护下颌。','后手出拳由肩胯带动，出拳后快速回位。','收拳回到护脸位置，避免身体前仰。','摆拳沿弧线出击，肩膀保持放松。'];
   const sandaDur=['17:58','06:20','10:08','05:40','08:36','04:11','08:40','05:55','05:24','05:52','06:10','07:15','05:30','06:00','07:00','08:00','09:00','05:00','08:00','10:00'];
@@ -52,10 +53,10 @@ const data={
   function showCourse(){const m=location.hash.match(/^#course-(\d+)$/);if(!m||!courses[Number(m[1])])return false;const i=Number(m[1]);stop();$('nav').innerHTML=nav.map(n=>`<a class="${n[0]==='courses'?'active':''}" href="#${n[0]}">${n[1]}　${n[2]}</a>`).join('');$('#breadcrumb').textContent='课程详情';$('#view').innerHTML=detail(i);return true}
   function syncPractice(){if(location.hash==='#practice')try{window.currentStandard=JSON.parse(localStorage.wuyingCourseTarget||'null')}catch(e){}}
   const bilibili={hIOHGrYCEJ4:'BV1W64y1Y7h2',IL24oJTi9DA:'BV1xj411C7Z2','4SEusShELWc':'BV1Cm4y1Z76U','4SEusSHLWc':'BV1Cm4y1Z76U'};
-  window.studySection=function(i,j){const s=meta(i).sections[j],c=courses[i],bvid=bilibili[s[2]]||'BV1W64y1Y7h2';window.currentStandard={course:c[0],section:s[0],standard:s[3]};localStorage.wuyingCourseTarget=JSON.stringify(window.currentStandard);modal(`<span class="tag">${esc(c[0])} · ${esc(s[0])}</span><h2>${esc(s[0])}</h2><div class="course-video"><iframe src="https://player.bilibili.com/player.html?bvid=${bvid}&page=1&high_quality=1&danmaku=0" title="${esc(s[0])}" allowfullscreen></iframe></div><p><b>本节标准动作：</b>${esc(s[3])}</p><div class="notice">先观看示范，再开启前置摄像头练习。AI 会根据当前姿态和本节标准给出纠正建议。</div><div class="row"><button onclick="document.querySelector('dialog').close();location.hash='course-${i}'">返回课程</button><button class="primary" onclick="document.querySelector('dialog').close();location.hash='practice'">开始 AI 跟练 →</button></div>`)};
+  window.studySection=function(i,j){const s=meta(i).sections[j],c=courses[i],bvid=bilibili[s[2]]||'BV1W64y1Y7h2';window.currentStandard={course:c[0],section:s[0],standard:s[3]};localStorage.wuyingCourseTarget=JSON.stringify(window.currentStandard);modal(`<span class="tag">${esc(c[0])} · ${esc(s[0])}</span><h2>${esc(s[0])}</h2><div class="course-video"><iframe src="https://player.bilibili.com/player.html?bvid=${bvid}&p=${page}&high_quality=1&danmaku=0" title="${esc(s[0])}" allowfullscreen></iframe></div><p><b>本节标准动作：</b>${esc(s[3])}</p><div class="notice">先观看示范，再开启前置摄像头练习。AI 会根据当前姿态和本节标准给出纠正建议。</div><div class="row"><button onclick="document.querySelector('dialog').close();location.hash='course-${i}'">返回课程</button><button class="primary" onclick="document.querySelector('dialog').close();location.hash='practice'">开始 AI 跟练 →</button></div>`)};
   window.addEventListener('hashchange',()=>{if(!showCourse())syncPractice()});if(!showCourse())syncPractice();if(location.hash==='#courses')render();
   const oldStudy=window.studySection;window.studySection=function(i,j){const s=meta(i).sections[j];window.currentStandard={course:courses[i][0],section:s[0],standard:s[3]};localStorage.wuyingCourseTarget=JSON.stringify(window.currentStandard);if(!s[2]){modal(`<span class="tag">${esc(courses[i][0])} · ${esc(s[0])}</span><h2>视频待补充</h2><p>这一节的课程结构和 AI 标准动作已经准备好，但暂未找到可确认匹配的国内公开教学视频。</p><div class="notice">为保证课程内容准确，暂不放入其他项目的视频。你可以先使用前置摄像头进行动作练习。</div><button class="primary" onclick="document.querySelector('dialog').close();location.hash='practice'">开始 AI 跟练 →</button>`);return}oldStudy(i,j)};
-  const pageStudy=window.studySection;window.studySection=function(i,j){const s=meta(i).sections[j];window.wuyingSetLastPractice?.(i,j);if(!s[2])return pageStudy(i,j);const c=courses[i],bvid=bilibili[s[2]]||s[2],page=s[5]||1;window.currentStandard={course:c[0],section:s[0],standard:s[3],coachPrompt:s[6]||'',profile:s[7]||null,video:bvid,chapter:page,duration:s[1]};localStorage.wuyingCourseTarget=JSON.stringify(window.currentStandard);modal(`<span class="tag">${esc(c[0])} · ${esc(s[0])}</span><h2>${esc(s[0])}</h2>${actionDiagram(c[0],s[0])}<div class="course-video"><iframe src="https://player.bilibili.com/player.html?bvid=${bvid}&page=${page}&high_quality=1&danmaku=0" title="${esc(s[0])}" allowfullscreen></iframe></div><div class="standard-box"><h3>本节标准动作</h3><div>${esc(s[3])}</div></div><p class="muted">视频时长：${esc(s[1])} · 对应课程章节：第 ${page} 集</p><div class="notice">先完整观看本节示范，再进入本节 AI 指导。系统将按本节专属标准分析你的动作。</div><div class="row"><button onclick="document.querySelector('dialog').close();location.hash='course-${i}'">返回课程</button><button class="primary" onclick="document.querySelector('dialog').close();location.hash='practice'">进入本节 AI 指导 →</button></div>`) };
+  const pageStudy=window.studySection;window.studySection=function(i,j){const s=meta(i).sections[j];window.wuyingSetLastPractice?.(i,j);if(!s[2])return pageStudy(i,j);const c=courses[i],bvid=bilibili[s[2]]||s[2],page=s[5]||1;window.currentStandard={course:c[0],section:s[0],standard:s[3],coachPrompt:s[6]||'',profile:s[7]||null,video:bvid,chapter:page,duration:s[1]};localStorage.wuyingCourseTarget=JSON.stringify(window.currentStandard);modal(`<span class="tag">${esc(c[0])} · ${esc(s[0])}</span><h2>${esc(s[0])}</h2>${actionDiagram(c[0],s[0])}<div class="course-video"><iframe src="https://player.bilibili.com/player.html?bvid=${bvid}&p=${page}&high_quality=1&danmaku=0" title="${esc(s[0])}" allowfullscreen></iframe></div><div class="standard-box"><h3>本节标准动作</h3><div>${esc(s[3])}</div></div><p class="muted">视频时长：${esc(s[1])} · 对应课程章节：第 ${page} 集</p><div class="notice">先完整观看本节示范，再进入本节 AI 指导。系统将按本节专属标准分析你的动作。</div><div class="row"><button onclick="document.querySelector('dialog').close();location.hash='course-${i}'">返回课程</button><button class="primary" onclick="document.querySelector('dialog').close();location.hash='practice'">进入本节 AI 指导 →</button></div>`) };
   const diagramStyle=document.createElement('style');diagramStyle.textContent='.action-diagram{margin:18px 0;padding:20px;border:1px solid #e3e7d9;border-radius:20px;background:linear-gradient(145deg,#fffdf6,#f5f8f0);box-shadow:0 8px 22px rgba(32,67,52,.06)}.diagram-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.diagram-kicker{display:block;color:#b17d38;font-size:12px;letter-spacing:1px;font-weight:700}.action-diagram h3{margin:4px 0 0;color:#173e35;font-size:22px}.diagram-badge{padding:7px 10px;border-radius:999px;background:#e9f0e2;color:#54715b;font-size:12px;white-space:nowrap}.diagram-lead{margin:12px 0 14px;color:#627265;font-size:14px}.diagram-lead b{color:#205344;font-size:16px}.diagram-panels{display:grid;grid-template-columns:1fr 1fr;gap:12px}.diagram-panel{padding:10px;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid #e5eadf}.panel-title{color:#284f41;font-weight:700;font-size:14px}.panel-title span{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-right:5px;border-radius:50%;background:#d9ead1;color:#205344}.action-diagram svg{display:block;width:100%;height:auto;max-height:none;margin:4px 0}.panel-tip{text-align:center;color:#697b6c;font-size:12px}.diagram-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.diagram-rules>div{display:flex;align-items:center;gap:7px;padding:9px;border-radius:12px;background:#edf3e8;color:#456456;font-size:12px;line-height:1.35}.diagram-rules b{color:#b17d38;font-size:18px}.diagram-rules small{color:#829083;font-size:11px}.action-diagram .diagram-note{margin:13px 0 0;padding-top:11px;border-top:1px dashed #d7dfd0;color:#6d7d70;font-size:12px;line-height:1.6}@media(max-width:620px){.action-diagram{padding:14px}.diagram-panels{gap:8px}.panel-title{font-size:12px}.diagram-rules{grid-template-columns:1fr}.diagram-rules>div{justify-content:center}}';document.head.appendChild(diagramStyle);
   const posterStyle=document.createElement('style');posterStyle.textContent='.action-diagram{padding:22px!important;border:0!important;border-radius:22px!important;background:linear-gradient(135deg,#fffdf7,#f2f7ef)!important;box-shadow:0 10px 26px rgba(37,72,55,.08)!important}.poster-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #e5eadf;padding-bottom:14px}.poster-kicker{font-size:11px;letter-spacing:1.5px;color:#b17d38;font-weight:800}.poster-head h3{margin:5px 0 2px!important;font-size:25px!important;color:#173e35}.poster-head p{margin:0;color:#718074;font-size:13px}.poster-mark{font:700 30px Georgia,serif;color:#d3dfcc}.poster-body{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:16px}.figure-stage{padding:12px 10px 10px;border-radius:18px;background:#f7faf3;border:1px solid #e4ecdf;text-align:center}.stage-label{display:inline-block;padding:5px 10px;border-radius:999px;background:#dcebd7;color:#245744;font-size:12px;font-weight:800}.figure-stage svg{display:block;width:100%;height:auto;margin:3px auto 0}.stage-caption{color:#5f7666;font-size:12px}.cue-list{display:flex;flex-direction:column;gap:9px}.cue{display:flex;gap:10px;align-items:center;padding:11px 10px;border-radius:14px;background:rgba(255,255,255,.8);border:1px solid #e7ece2}.cue-no{display:flex;align-items:center;justify-content:center;flex:none;width:27px;height:27px;border-radius:50%;background:#e1efd9;color:#235747;font-weight:800}.cue b{display:block;color:#234f40;font-size:14px}.cue small{display:block;margin-top:2px;color:#7a887c;font-size:11px}.mistake{margin-top:auto;padding:10px;border-radius:12px;background:#fff4dc;color:#96713e;font-size:12px;line-height:1.5}.mistake span{font-weight:800;color:#b17d38;margin-right:4px}.action-diagram .diagram-note{margin-top:16px!important;padding-top:12px;border-top:1px dashed #d5dfcf;color:#6c7b6e;font-size:12px;line-height:1.6}@media(max-width:620px){.action-diagram{padding:15px!important}.poster-body{grid-template-columns:1fr;gap:12px}.figure-stage svg{max-height:300px}.cue-list{gap:7px}}';document.head.appendChild(posterStyle);
 })();
@@ -77,5 +78,41 @@ window.studySection=function(i,j){window.wuyingSetLastPractice?.(i,j);location.h
     if(j<names.length){s[0]=`第${String(j+1).padStart(2,'0')}节 ${names[j]}`;s[1]=durations[j];s[2]='BV1Sf4y1p7SD';s[5]=j+1}
     else{s[0]=`第${String(j+1).padStart(2,'0')}节 综合练习`;s[2]='';s[5]=0}
   });
+  // Map each lesson to the verified Bilibili playlist part that covers its subject.
+  // Null means the current source does not contain a matching standalone part.
+  const chapterMaps={
+    0:[7,7,8,9,10,11,12,12,13,14,15,15,16,17,17,18,18,19,20,20,21,22,23,23],
+    1:[],
+    2:[2,7,3,3,7,7,null,4,4,2,3,1],
+    3:[1],
+    4:[3,4],
+    5:[3],
+    6:[2,2,2,2,3,4,3,5,7,24,10,11,10,null,null,2,26,null,24,null],
+    7:[1,2,4,5,3,4,8,null,null,null,5,6,7,8,9,10,null,null,null,null],
+    8:[1,2,3,1,1,2,2,3,null,null,null,null,null,null,null,null,null,null,null,null],
+    9:[1,3,6],
+    10:[1,2,3,4,5,6,7],
+    11:[],
+    12:[1]
+  };
+  const fallbackVideos={
+    0:{bvid:'BV1Hv4y1A7hU',pages:[24]},
+    1:{bvid:'BV16T4y137Ld',pages:[1,2,3,4]},
+    2:{bvid:'BV12g4y1z7UH',pages:[1]},
+    3:{bvid:'BV1syH6zcECX',pages:[1]},
+    4:{bvid:'BV1Hx411y7zf',pages:[3,4,5,6]},
+    5:{bvid:'BV1TJSBYEEVn',pages:[3]},
+    6:{bvid:'BV1Cm4y1Z76U',pages:[1]},
+    7:{bvid:'BV1Vb4y1277x',pages:[1]},
+    8:{bvid:'BV1sf4y1k7LE',pages:[1]},
+    9:{bvid:'BV1Vi4y1R7sG',pages:[2]},
+    10:{bvid:'BV1Sf4y1p7SD',pages:[1]},
+    11:{bvid:'BV1xxRbB8EKk',pages:[1]},
+    12:{bvid:'BV1qb411T7jS',pages:[1]}
+  };
+  for(let i=0;i<courses.length;i++){
+    const sections=window.courseKnowledge?.(i)||[],map=chapterMaps[i]||[],fallback=fallbackVideos[i];
+    sections.forEach((s,j)=>{const page=map[j];s[2]=fallback.bvid;s[5]=Number.isInteger(page)&&page>0?page:fallback.pages[j%fallback.pages.length]});
+  }
   if(location.hash.match(/^#(?:course|video)-\d+(?:-\d+)?$/))window.dispatchEvent(new Event('hashchange'));
 })();
