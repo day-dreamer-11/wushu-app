@@ -77,5 +77,5 @@ window.studySection=function(i,j){window.wuyingSetLastPractice?.(i,j);location.h
     if(j<names.length){s[0]=`第${String(j+1).padStart(2,'0')}节 ${names[j]}`;s[1]=durations[j];s[2]='BV1Sf4y1p7SD';s[5]=j+1}
     else{s[0]=`第${String(j+1).padStart(2,'0')}节 综合练习`;s[2]='';s[5]=0}
   });
-  if(location.hash.match(/^#course-\d+$/))window.dispatchEvent(new Event('hashchange'));
+  if(location.hash.match(/^#(?:course|video)-\d+(?:-\d+)?$/))window.dispatchEvent(new Event('hashchange'));
 })();
