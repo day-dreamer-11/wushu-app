@@ -121,3 +121,68 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,#app-main::-webkit-scrollbar{wid
 .lesson-progress{width:100%;height:6px;accent-color:var(--gold);cursor:pointer}
 .lesson-source-link{justify-self:start;color:var(--green);font-size:12px;font-weight:500;min-height:32px;display:inline-flex;align-items:center}
 @media(max-width:620px){.topbar{height:60px;padding:8px 16px}.page{padding-top:12px;padding-bottom:16px}.home-intro{margin:4px 0 10px}.hero{min-height:190px;padding:18px}.stats{margin:9px 0;gap:7px}.stat{min-height:74px;padding:9px 8px}.section-title{margin:12px 0 7px}.course-detail-cover{height:148px}.bottom-nav{height:64px}}
+.lesson-diagram{margin:16px 0 18px;padding:14px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#fffdf7,#f3f7ef);box-shadow:0 8px 22px rgba(32,67,52,.06)}.lesson-diagram-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.lesson-diagram-head h2{margin:2px 0 0;font-size:18px;color:var(--ink)}.diagram-step{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sage);color:var(--green);font-weight:800}.lesson-diagram img{display:block;width:100%;height:auto;border-radius:12px;background:#fff;object-fit:contain}.lesson-diagram figcaption{margin:9px 2px 0;color:var(--muted);font-size:12px;line-height:1.6}@media(min-width:700px){.lesson-diagram{padding:18px}.lesson-diagram img{max-height:520px;object-fit:contain}}
+
+/* AI 跟练页统一为课程页的浅色纸张风格；仅调整视觉，不改变识别流程。 */
+body.immersive{background:var(--paper)}
+body.immersive .practice-shell{background:var(--paper);color:var(--text);max-width:720px;margin:0 auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom));min-height:100dvh}
+body.immersive .practice-shell h1,body.immersive .practice-shell h2,body.immersive .practice-shell h3{color:var(--ink)}
+body.immersive .practice-head{padding:0 2px 10px;margin:0 0 8px;border-bottom:1px solid var(--line)}
+body.immersive .practice-head .back,body.immersive .practice-head .icon-btn{color:var(--green);background:transparent}
+body.immersive .practice-head .eyebrow{color:var(--gold)}
+body.immersive .practice-sub{color:var(--muted)}
+body.immersive .practice-shell>.video-area{min-height:clamp(220px,42vh,420px);max-height:58vh;background:#102c24;border:1px solid #cbd8ca;border-radius:16px;box-shadow:var(--shadow)}
+body.immersive .video-area video{background:#102c24}
+body.immersive .video-area #videoHint{color:#dce8dc}
+body.immersive .status-pill{background:var(--sage);color:var(--green)}
+body.immersive .timer-pill{background:#f5ecd8;color:#7a6130}
+body.immersive .practice-metrics{gap:8px;margin:12px 0}
+body.immersive .metric{min-height:72px;padding:10px 7px;background:var(--card);border:1px solid var(--line);border-radius:13px}
+body.immersive .metric strong{color:var(--ink);font-size:21px}
+body.immersive .metric small{color:var(--muted)}
+body.immersive .practice-feedback{padding:13px 14px;background:#f4eddc;border:1px solid #eadfca;border-radius:14px}
+body.immersive .practice-feedback b{color:var(--ink);font-size:15px}
+body.immersive .practice-feedback p{color:#806f50;font-size:12px}
+body.immersive .practice-actions{gap:9px;margin-top:13px}
+body.immersive .practice-actions button{background:var(--sage);color:var(--green);border:1px solid #d5e0d2}
+body.immersive .practice-actions .primary{background:var(--gold-soft);color:var(--ink);border:0;box-shadow:0 5px 14px rgba(141,111,48,.12)}
+body.immersive .practice-tools{padding:10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+body.immersive .practice-tools label,body.immersive .practice-tools button{background:var(--sage);color:var(--green);border:1px solid #d5e0d2}
+body.immersive .practice-shell .panel{background:var(--card);border-color:var(--line);color:var(--text);box-shadow:none}
+body.immersive .practice-shell .panel p,body.immersive .practice-shell .panel .muted{color:var(--muted)!important}
+body.immersive .practice-shell .panel select{background:#fffdf8;color:var(--text);border-color:var(--line)}
+body.immersive .practice-shell .panel .tag{background:var(--sage);color:var(--green)}
+body.immersive .reference-tools{padding:10px 0}
+body.immersive .reference-tools button{background:var(--sage);color:var(--green);border:1px solid #d5e0d2}
+body.immersive #poseReview,body.immersive .practice-shell>.panel.section:not(.pose-panel){margin-top:12px}
+body.immersive .practice-shell>.panel.section:not(.pose-panel) .notice{background:#f4eddc;color:#806f50}
+body.immersive .practice-actions.four-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:14px}
+body.immersive .practice-actions.four-actions button{min-width:0;min-height:58px;padding:7px 4px;font-size:11px;line-height:1.35}
+body.immersive .practice-actions.four-actions .primary{width:auto;height:auto;min-height:58px;border-radius:10px;padding:7px 4px;font-size:11px;font-weight:var(--fw-medium);box-shadow:none}
+body.immersive .practice-actions.four-actions button,body.immersive .practice-actions.four-actions .primary{background:var(--sage);color:var(--green);border:1px solid #d5e0d2;box-shadow:none}
+body.immersive .practice-actions.four-actions button svg{display:none}
+body.immersive .practice-actions.four-actions button,body.immersive .practice-actions.four-actions .primary{height:64px;min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--font-sans);font-size:11px;font-weight:var(--fw-medium);line-height:1.35;white-space:normal}
+body.immersive .practice-actions.four-actions button svg{display:block;margin:0 auto 3px;width:18px;height:18px}
+body.immersive .action-requirements{margin-top:12px;padding:13px 14px}
+body.immersive .action-requirements h3{margin-bottom:5px}
+body.immersive .action-requirements p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+body.immersive #visionAnalysisPanel{display:none!important}
+body.immersive #aiResult{margin-top:12px;background:#f4eddc;border-color:#eadfca;color:var(--text)}
+body.immersive #poseReview{margin-top:12px}
+@media(max-width:620px){body.immersive .practice-actions.four-actions{gap:5px}body.immersive .practice-actions.four-actions button{min-height:64px;font-size:10px;padding-left:2px;padding-right:2px}}
+/* #practice final alignment: shared course-page tokens, equal controls, highlighted primary action. */
+body.immersive .practice-shell{font-family:var(--font-sans);color:var(--text);background:var(--paper);padding-left:16px;padding-right:16px}
+body.immersive .practice-head{max-width:720px;margin:0 auto 12px;padding:2px 0 10px}
+body.immersive .practice-head b{font-family:var(--font-sans);font-size:var(--fs-module);font-weight:var(--fw-semibold);color:var(--ink)}
+body.immersive .practice-head .back{font-size:13px;color:var(--green)}
+body.immersive .practice-sub{font-size:var(--fs-meta);color:var(--muted)}
+body.immersive .practice-actions.four-actions{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:8px}
+body.immersive .practice-actions.four-actions button,body.immersive .practice-actions.four-actions .primary{width:100%;height:58px;min-height:58px;margin:0;padding:8px 5px;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--font-sans);font-size:11px;font-weight:var(--fw-medium);line-height:1.35;white-space:normal;background:var(--sage);color:var(--green);border:1px solid #d5e0d2;box-shadow:none}
+body.immersive .practice-actions.four-actions #recordSession{background:var(--ink);color:#fffdf8;border-color:var(--ink);font-weight:var(--fw-semibold)}
+body.immersive .practice-actions.four-actions button svg{display:none}
+body.immersive .action-requirements{margin-top:12px;padding:14px 15px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-md)}
+body.immersive .action-requirements h3{margin:0 0 8px;font-size:var(--fs-module);font-weight:var(--fw-semibold);color:var(--ink)}
+body.immersive .action-requirements p{margin:0;color:var(--muted);font-size:var(--fs-body);line-height:1.85}
+body.immersive .action-requirements p b{color:var(--ink);font-weight:var(--fw-semibold)}
+@media(max-width:620px){body.immersive .practice-actions.four-actions{gap:6px}body.immersive .practice-actions.four-actions button,body.immersive .practice-actions.four-actions .primary{height:60px;min-height:60px;font-size:10px;padding-left:3px;padding-right:3px}}
+@media(max-width:620px){body.immersive .practice-shell{padding-top:12px}body.immersive .practice-shell>.video-area{min-height:36vh;max-height:46vh}body.immersive .metric{min-height:64px;padding:8px 5px}body.immersive .metric strong{font-size:18px}body.immersive .practice-feedback{padding:11px 12px}}

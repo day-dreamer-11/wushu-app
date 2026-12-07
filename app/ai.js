@@ -2,31 +2,24 @@
   const esc=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   function install(){
     installRecording();
-    const angles=document.getElementById('poseAngles'), retry=document.getElementById('poseRetry');
-    if(!angles||!retry||document.getElementById('aiAnalyze'))return;
-    const button=document.createElement('button');button.id='aiAnalyze';button.className='primary';button.textContent='✦ 查看拍摄复盘';button.onclick=window.requestAiAnalysis;retry.parentElement.appendChild(button);
-    const box=document.createElement('div');box.id='aiResult';box.className='notice section';box.textContent='先开启摄像头或导入视频，识别到人体后再进行 AI 分析。';retry.parentElement.parentElement.appendChild(box);
+    const angles=document.getElementById('poseAngles');
+    if(!angles||document.getElementById('aiResult'))return;
+    const box=document.createElement('div');box.id='aiResult';box.className='notice section';box.hidden=true;box.textContent='完成本节拍摄后显示 AI 复盘。';
+    (document.getElementById('poseReview')||angles.parentElement).parentElement.appendChild(box);
   }
   function installRecording(){
-    const video=document.getElementById('video'),finish=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('结束并记录'));
-    if(!video||!finish||document.getElementById('recordSession'))return;
-    const start=document.createElement('button');start.id='recordSession';start.className='primary';start.textContent='开始本节拍摄';finish.textContent='结束拍摄并复盘';finish.disabled=true;finish.onclick=window.finishPoseRecording;
-    const quickStart=[...document.querySelectorAll('.practice-actions button')].find(b=>b.classList.contains('primary'));if(quickStart){quickStart.onclick=async()=>{if(!video.srcObject&&!video.src){await window.camera?.();}setTimeout(()=>start.click(),250)}}
-    finish.parentElement.insertBefore(start,finish);
+    const video=document.getElementById('video'),start=document.getElementById('recordSession'),finish=document.getElementById('finishSession')||[...document.querySelectorAll('button')].find(b=>b.textContent.includes('结束并记录'));
+    if(!video||!start||!finish||start.dataset.bound)return;start.dataset.bound='1';start.textContent='开始本节拍摄';finish.textContent='结束拍摄并复盘';finish.disabled=false;finish.onclick=window.finishPoseRecording;
     const reviewBox=document.createElement('div');reviewBox.id='poseReview';reviewBox.className='notice section';reviewBox.textContent='请先开启前置摄像头，再点击“开始本节拍摄”。';finish.parentElement.parentElement.parentElement.appendChild(reviewBox);
-    const refRow=document.createElement('div');refRow.className='reference-tools';refRow.innerHTML='<label class="tag" style="cursor:pointer">导入本节教学视频建立标准骨架<input id="referenceVideo" type="file" accept="video/*" style="display:none"></label><span id="referenceStatus" class="muted">正在检查标准骨架…</span>';finish.parentElement.parentElement.parentElement.appendChild(refRow);
-    const refStatus=refRow.querySelector('#referenceStatus'),refInput=refRow.querySelector('#referenceVideo');
-    const refreshReference=()=>{const target=window.currentStandard||{};const ref=window.getReferenceTemplate?.(target);refStatus.textContent=ref?'已加载：'+ref.sourceName:'尚未建立本节教学骨架';};refreshReference();
-    refInput.onchange=async()=>{const file=refInput.files?.[0];if(!file)return;refStatus.textContent='正在提取教学视频骨架…';try{const target=window.currentStandard||JSON.parse(localStorage.wuyingCourseTarget||'{}');const ref=await window.buildReferenceTemplate(file,target);refStatus.textContent='已建立标准骨架：'+ref.frames.length+' 个阶段帧';}catch(e){refStatus.textContent='提取失败：'+e.message}};
     start.onclick=()=>{try{if(localStorage.wuyingCourseTarget)window.currentStandard=JSON.parse(localStorage.wuyingCourseTarget)}catch(e){}if(!video.srcObject&&!video.src){reviewBox.textContent='请先开启前置摄像头。';return}if(video.paused||video.readyState<2){reviewBox.textContent='请先开启摄像头或播放视频，等待画面出现。';return}window.poseReview=null;window.startPoseRecording?.();start.disabled=true;finish.disabled=false;start.textContent='正在拍摄…';reviewBox.textContent='正在记录本节动作，完成后点击“结束拍摄并复盘”。'};
-    window.finishPoseRecording=()=>{if(!window.poseRecording){start.disabled=false;finish.disabled=true;start.textContent='重新拍摄本节';reviewBox.textContent='拍摄已被暂停或重启识别中断，请重新开始拍摄。';return}window.stopPoseRecording?.();const r=window.poseReview||{};start.disabled=false;finish.disabled=true;start.textContent='重新拍摄本节';reviewBox.innerHTML='<b>拍摄复核完成</b><p>'+esc(r.summary||'已完成本次动作记录')+'</p><p>'+esc('本节动作复核已完成，可以开始查看训练建议。')+'</p>';const ai=document.getElementById('aiAnalyze');if(ai){ai.disabled=false;ai.textContent='✦ 生成 AI 复盘建议';if(r.ready)setTimeout(()=>window.requestAiAnalysis(),100)}};finish.onclick=window.finishPoseRecording;
+    window.finishPoseRecording=()=>{if(!window.poseRecording){start.disabled=false;finish.disabled=false;start.textContent='开始本节拍摄';reviewBox.textContent='请先开启摄像头，再点击“开始本节拍摄”。完成动作后，再点击“结束拍摄并复盘”。';return}window.stopPoseRecording?.();const r=window.poseReview||{};start.disabled=false;finish.disabled=true;start.textContent='重新拍摄本节';reviewBox.innerHTML='<b>拍摄复核完成</b><p>'+esc(r.summary||'已完成本次动作记录')+'</p>';const ai=document.getElementById('aiResult');if(ai){ai.hidden=false;ai.textContent='AI 正在生成本次拍摄的复盘…';setTimeout(()=>window.requestAiAnalysis(),100)}};finish.onclick=window.finishPoseRecording;
   }
   let embeddedConfig=null;
   async function getConfig(){
     if(embeddedConfig)return embeddedConfig;
     try{const r=await fetch('./ai-config.json',{cache:'no-store'});if(r.ok)embeddedConfig=await r.json()}catch(e){}
     const configured=localStorage.getItem('wuyingAiEndpoint')||'';
-    return {...(embeddedConfig||{}),endpoint:configured||embeddedConfig?.endpoint||''};
+    return {...(embeddedConfig||{}),endpoint:configured||embeddedConfig?.endpoint||location.origin};
   }
   window.requestAiAnalysis=async function(){
     install();const box=document.getElementById('aiResult'),angles=document.getElementById('poseAngles');if(!box||!angles)return;if(window.poseRecording){window.finishPoseRecording?.();return}
