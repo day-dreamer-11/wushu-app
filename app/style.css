@@ -45,3 +45,6 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .cover-10{background-image:url('assets/images/course-shaolin.webp');background-position:center center}
 .cover-11{background-image:url('assets/images/course-gun.webp');background-position:55% center}
 .cover-12{background-image:url('assets/images/course-wudang.webp');background-position:56% center}
+.course-detail-cover{height:168px;margin:16px 0 18px;border-radius:18px;position:relative;overflow:hidden;background-size:cover;background-repeat:no-repeat;display:flex;align-items:flex-end;padding:14px;box-shadow:var(--shadow)}
+.course-detail-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,44,36,.78),rgba(16,44,36,.05) 72%);pointer-events:none}
+.course-detail-cover span{position:relative;z-index:1;color:#fffdf8;font-size:18px;font-weight:700;text-shadow:0 1px 5px rgba(0,0,0,.35)}
